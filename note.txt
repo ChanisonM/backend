@@ -1,0 +1,63 @@
+Activate : venv\Scripts\activate
+    cd backend -> venv\Scripts\activate
+
+Run Sever :
+    python app.py
+
+delete database :
+    del instance\database.databas
+
+Step 1 — Register Admin (ถ้ายังไม่มี) :
+    POST http://127.0.0.1:5000/api/auth/register
+    Body:
+    {
+        "name": "ผู้ดูแลระบบ",
+        "email": "admin@hotel.com",
+        "password": "admin1234",
+        "role": "admin"
+    }
+
+Step 2 — Login Admin เอา Token:
+    POST http://127.0.0.1:5000/api/auth/login
+    Body:
+    {
+        "email": "admin@hotel.com",
+        "password": "admin1234"
+    }
+
+Step 3 — เพิ่มห้อง (ต้องเปลี่ยนเป็น POST):
+    Method : POST  ← ตรงนี้สำคัญ!
+    URL    : http://127.0.0.1:5000/api/rooms/
+    Auth   : Bearer Token (ของ Admin)
+    Body   : raw → JSON
+
+    {
+        "name": "ห้อง 101",
+        "type": "Standard",
+        "price": 1200,
+        "description": "ห้องวิวสวน ชั้น 1"
+    }
+
+Step 4 — ดูห้องทั้งหมด:
+    Method : GET
+    URL    : http://127.0.0.1:5000/api/rooms/
+
+
+Step 5 — แก้ไขห้อง:
+    Authorization: Bearer <Admin Token>
+    PUT http://127.0.0.1:5000/api/rooms/1
+    Body :
+    {
+        "price": 1500,
+        "status": "maintenance"
+    }
+
+Step 5 — ลบห้อง:
+    Authorization: Bearer <Admin Token>
+    DELETE http://127.0.0.1:5000/api/rooms/3
+    
+
+
+Step 6 — กู้คืนห้องที่ลบ:
+    Authorization: Bearer <Admin Token>
+    PUT http://127.0.0.1:5000/api/rooms/1/restore
